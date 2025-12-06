@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Movie Booking Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #020617, #020617 55%, #020817);
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(15, 23, 42, 0.98);
+      max-width: 900px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 24px 24px 30px;
+      box-shadow: 0 18px 60px rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e11d48;
+      color: #f9fafb;
+      font-size: 0.7rem;
+    }
+
+    .logo-icon {
+      font-size: 1.4rem;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    h1 {
+      margin: 4px 0 8px;
+      font-size: 1.7rem;
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+
+    .mode-type {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .mode-type label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #e5e7eb;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f97316;
+      border: 1px dashed rgba(248, 250, 252, 0.16);
+    }
+
+    .pill span {
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 840px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+
+    .field label {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .field small {
+      color: #9ca3af;
+      font-size: 0.75rem;
+    }
+
+    .field input,
+    .field select {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.15s ease;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .field input::placeholder {
+      color: #6b7280;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      font-size: 0.75rem;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      transition: 0.12s ease;
+    }
+
+    .chip.active {
+      background: #22c55e;
+      border-color: #16a34a;
+      color: #022c22;
+    }
+
+    .seat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .seat {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid #4b5563;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+      transition: 0.12s ease;
+    }
+
+    .seat.selected {
+      background: #22c55e;
+      border-color: #16a34a;
+      color: #022c22;
+    }
+
+    .seat.taken {
+      background: #111827;
+      border-color: #6b7280;
+      color: #6b7280;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .seat-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .seat-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid #4b5563;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .legend-box.sel {
+      background: #22c55e;
+      border-color: #16a34a;
+    }
+
+    .legend-box.tak {
+      background: #111827;
+      border-color: #6b7280;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .btn-primary {
+      border: none;
+      cursor: pointer;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #e11d48, #f97316);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 28px rgba(248, 113, 113, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(248, 113, 113, 0.55);
+      opacity: 0.96;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      box-shadow: 0 9px 22px rgba(248, 113, 113, 0.45);
+    }
+
+    .btn-primary span {
+      font-size: 1.1rem;
+    }
+
+    .note {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .results {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed #4b5563;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      min-height: 18px;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #f97316;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <span class="logo-icon">🎬</span> CINEBOX
+        <span>BOOK NOW</span>
+      </div>
+      <div class="tagline">Book your favourite movies in a few clicks</div>
+    </div>
+
+    <h1>Find shows & book tickets</h1>
+    <p class="subtitle">
+      Select your city, movie, time, and seats — this is a demo front-end for a movie booking service.
+    </p>
+
+    <!-- Mode -->
+    <div class="mode-type">
+      <label>
+        <input type="radio" name="modeType" value="theatre" checked />
+        Theatre
+      </label>
+      <label>
+        <input type="radio" name="modeType" value="online" />
+        Online (streaming)
+      </label>
+      <span class="pill">
+        <span>⭐</span> Trending now: Action • Comedy • Sci-Fi
+      </span>
+    </div>
+
+    <!-- Form -->
+    <form id="movieForm">
+      <div class="grid">
+        <!-- City -->
+        <div class="field">
+          <label for="city">City</label>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            placeholder="Example: Bengaluru"
+            required
+          />
+          <small>Enter your city / town</small>
+        </div>
+
+        <!-- Movie -->
+        <div class="field">
+          <label for="movie">Movie</label>
+          <select id="movie" name="movie" required>
+            <option value="" disabled selected>Select a movie</option>
+            <option value="Stellar Odyssey">Stellar Odyssey</option>
+            <option value="The Last Mission">The Last Mission</option>
+            <option value="Campus Diaries">Campus Diaries</option>
+            <option value="Spice Street">Spice Street</option>
+            <option value="Laugh Out Loud">Laugh Out Loud</option>
+          </select>
+          <small>Sample movie list for demo</small>
+        </div>
+
+        <!-- Date -->
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required />
+          <small>Select show date</small>
+        </div>
+
+        <!-- Show time -->
+        <div class="field">
+          <label for="time">Show time</label>
+          <select id="time" name="time" required>
+            <option value="" disabled selected>Select time</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="1:30 PM">1:30 PM</option>
+            <option value="4:45 PM">4:45 PM</option>
+            <option value="7:30 PM">7:30 PM</option>
+            <option value="10:15 PM">10:15 PM</option>
+          </select>
+        </div>
+
+        <!-- Format -->
+        <div class="field">
+          <label for="format">Format</label>
+          <select id="format" name="format">
+            <option value="2D" selected>2D</option>
+            <option value="3D">3D</option>
+            <option value="IMAX 2D">IMAX 2D</option>
+            <option value="IMAX 3D">IMAX 3D</option>
+          </select>
+        </div>
+
+        <!-- Tickets -->
+        <div class="field">
+          <label for="tickets">No. of tickets</label>
+          <select id="tickets" name="tickets">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5+</option>
+          </select>
+        </div>
+
+        <!-- Genres -->
+        <div class="field">
+          <label>Preferred genres</label>
+          <div class="chips" id="genreChips">
+            <button type="button" class="chip" data-genre="Action">Action</button>
+            <button type="button" class="chip" data-genre="Comedy">Comedy</button>
+            <button type="button" class="chip" data-genre="Romance">Romance</button>
+            <button type="button" class="chip" data-genre="Drama">Drama</button>
+            <button type="button" class="chip" data-genre="Sci-Fi">Sci-Fi</button>
+          </div>
+          <small>Optional — helps personalise suggestions (demo only)</small>
+        </div>
+
+        <!-- Screen / theatre -->
+        <div class="field">
+          <label for="theatre">Theatre / Screen (optional)</label>
+          <input
+            type="text"
+            id="theatre"
+            name="theatre"
+            placeholder="Example: PVR Orion Mall"
+          />
+          <small>Leave empty to auto-pick best theatre</small>
+        </div>
+
+        <!-- Name -->
+        <div class="field">
+          <label for="name">Your name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Full name"
+            required
+          />
+        </div>
+
+        <!-- Phone -->
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="10-digit mobile"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Seats section -->
+      <div class="field" style="margin-top: 18px;">
+        <label>Select seats (demo layout)</label>
+        <div class="seat-row" id="seatRow">
+          <!-- Seats will be generated by JS -->
+        </div>
+        <div class="seat-legend">
+          <span><span class="legend-box"></span> Available</span>
+          <span><span class="legend-box sel"></span> Selected</span>
+          <span><span class="legend-box tak"></span> Taken</span>
+        </div>
+        <small>Sample row A1–A10. Click to select up to 6 seats.</small>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button type="submit" class="btn-primary">
+          <span>🎟</span> Confirm Booking (Demo)
+        </button>
+        <span class="note">
+          This is a front-end demo only — tickets are not actually booked.
+        </span>
+      </div>
+    </form>
+
+    <!-- Result -->
+    <div id="results" class="results"></div>
+  </div>
+
+  <script>
+    const genreChips = document.getElementById("genreChips");
+    const seatRow = document.getElementById("seatRow");
+    const form = document.getElementById("movieForm");
+    const results = document.getElementById("results");
+
+    // Toggle genres
+    genreChips.addEventListener("click", function (e) {
+      if (!e.target.classList.contains("chip")) return;
+      e.target.classList.toggle("active");
+    });
+
+    // Generate seats A1 - A10
+    const takenSeats = ["A3", "A4", "A7"]; // demo taken seats
+    for (let i = 1; i <= 10; i++) {
+      const seatId = "A" + i;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = i;
+      btn.classList.add("seat");
+      btn.dataset.seat = seatId;
+
+      if (takenSeats.includes(seatId)) {
+        btn.classList.add("taken");
+      }
+
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("taken")) return;
+
+        const selectedSeats = document.querySelectorAll(".seat.selected");
+        if (!btn.classList.contains("selected") && selectedSeats.length >= 6) {
+          alert("You can select up to 6 seats in this demo.");
+          return;
+        }
+
+        btn.classList.toggle("selected");
+      });
+
+      seatRow.appendChild(btn);
+    }
+
+    // Handle submit
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const city = document.getElementById("city").value.trim();
+      const movie = document.getElementById("movie").value;
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const format = document.getElementById("format").value;
+      const tickets = document.getElementById("tickets").value;
+      const theatre =
+        document.getElementById("theatre").value.trim() || "Best available theatre";
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const mode = document.querySelector('input[name="modeType"]:checked').value;
+
+      const selectedGenres = Array.from(
+        document.querySelectorAll(".chip.active")
+      ).map((chip) => chip.dataset.genre);
+
+      const selectedSeats = Array.from(
+        document.querySelectorAll(".seat.selected")
+      ).map((seat) => seat.dataset.seat);
+
+      if (!city || !movie || !date || !time || !name || !phone) {
+        results.textContent =
+          "Please fill all required fields: city, movie, date, time, name, and phone.";
+        return;
+      }
+
+      if (mode === "theatre" && selectedSeats.length === 0) {
+        results.textContent =
+          "Please select at least one seat for theatre booking (demo).";
+        return;
+      }
+
+      let summary = `Thanks, <span class="highlight">${name}</span>! `;
+      summary += `You've created a demo booking for <span class="highlight">${movie}</span> in <span class="highlight">${city}</span>. `;
+      summary += `Mode: <span class="highlight">${mode.toUpperCase()}</span>, Format: <span class="highlight">${format}</span>. `;
+      summary += `Show time: <span class="highlight">${date}</span> at <span class="highlight">${time}</span>. `;
+      summary += `Tickets: <span class="highlight">${tickets}</span>. `;
+
+      if (mode === "theatre") {
+        summary += `Theatre: <span class="highlight">${theatre}</span>. `;
+        summary += `Seats: <span class="highlight">${selectedSeats.join(", ")}</span>. `;
+      }
+
+      if (selectedGenres.length > 0) {
+        summary += `Preferred genres: <span class="highlight">${selectedGenres.join(
+          ", "
+        )}</span>. `;
+      }
+
+      summary += `We’ll contact you on <span class="highlight">${phone}</span> (demo only).`;
+
+      results.innerHTML = summary;
+    });
+  </script>
+</body>
+</html>
+

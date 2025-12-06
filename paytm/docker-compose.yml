@@ -1,0 +1,21 @@
+version : "3"
+
+services :
+
+  movies:
+    container_name : movies
+    build : "./movies/"
+    ports :
+      - "1234:80"
+
+  flights :
+    container_name : flights
+    build: "./flights/"
+    ports:
+      - "2345:80"
+
+  food :
+    container_name : food
+    build : "./food/"
+    ports :
+      - "3456:80"

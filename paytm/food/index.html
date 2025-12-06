@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Delivery Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f3ff;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 24px 24px 30px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.15);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f97316;
+      color: #fff;
+      font-size: 0.75rem;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    h1 {
+      margin: 4px 0 8px;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    .delivery-type {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .delivery-type label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #374151;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px dashed #fed7aa;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 840px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+
+    .field label {
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .field small {
+      color: #9ca3af;
+      font-size: 0.75rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.15s ease;
+      background: #f9fafb;
+      resize: vertical;
+      min-height: 38px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #f97316;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.15);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+      cursor: pointer;
+      background: #f9fafb;
+      transition: 0.12s ease;
+    }
+
+    .chip.active {
+      background: #f97316;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .btn-primary {
+      border: none;
+      cursor: pointer;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 18px rgba(249, 115, 22, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px rgba(249, 115, 22, 0.35);
+      opacity: 0.96;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-primary span {
+      font-size: 1.1rem;
+    }
+
+    .note {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .results {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 0.9rem;
+      color: #4b5563;
+      min-height: 18px;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #ea580c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        🍕 FoodRush
+        <span>Express</span>
+      </div>
+      <div class="tagline">Fast, tasty food delivered to your door</div>
+    </div>
+
+    <h1>Order your favourite food</h1>
+    <p class="subtitle">
+      Choose your location, cuisine, and items — we’ll find the best options nearby.
+    </p>
+
+    <!-- Delivery / Pickup -->
+    <div class="delivery-type">
+      <label>
+        <input type="radio" name="deliveryType" value="delivery" checked />
+        Delivery
+      </label>
+      <label>
+        <input type="radio" name="deliveryType" value="pickup" />
+        Pick-up
+      </label>
+      <span class="pill">⚡ Est. 30-45 mins</span>
+    </div>
+
+    <!-- Form -->
+    <form id="foodForm">
+      <div class="grid">
+        <!-- Location -->
+        <div class="field">
+          <label for="location">Location</label>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="Area / Street / Pincode"
+            required
+          />
+          <small>Example: Koramangala 5th Block</small>
+        </div>
+
+        <!-- Cuisine -->
+        <div class="field">
+          <label for="cuisine">Cuisine</label>
+          <select id="cuisine" name="cuisine">
+            <option value="" disabled selected>Select cuisine</option>
+            <option value="Indian">Indian</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Italian">Italian</option>
+            <option value="South Indian">South Indian</option>
+            <option value="Bakery">Bakery / Café</option>
+          </select>
+          <small>Or tap a quick pick below</small>
+        </div>
+
+        <!-- Restaurant -->
+        <div class="field">
+          <label for="restaurant">Restaurant (optional)</label>
+          <input
+            type="text"
+            id="restaurant"
+            name="restaurant"
+            placeholder="Restaurant name"
+          />
+          <small>Leave blank to see all nearby</small>
+        </div>
+
+        <!-- Quick popular items -->
+        <div class="field">
+          <label>Popular items</label>
+          <div class="chips" id="popularChips">
+            <button type="button" class="chip" data-item="Pizza">Pizza</button>
+            <button type="button" class="chip" data-item="Burger">Burger</button>
+            <button type="button" class="chip" data-item="Biryani">Biryani</button>
+            <button type="button" class="chip" data-item="Dosa">Dosa</button>
+            <button type="button" class="chip" data-item="Momos">Momos</button>
+          </div>
+          <small>Tap to add to your order</small>
+        </div>
+
+        <!-- Custom order -->
+        <div class="field">
+          <label for="items">Your order</label>
+          <textarea
+            id="items"
+            name="items"
+            placeholder="Example: 1x Paneer Butter Masala, 2x Butter Naan, 1x Gulab Jamun"
+            rows="3"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Time -->
+        <div class="field">
+          <label for="time">Delivery time</label>
+          <select id="time" name="time">
+            <option value="ASAP" selected>ASAP (30–45 mins)</option>
+            <option value="In 1 hour">In 1 hour</option>
+            <option value="In 2 hours">In 2 hours</option>
+            <option value="Schedule for tonight">Schedule for tonight</option>
+          </select>
+        </div>
+
+        <!-- Name -->
+        <div class="field">
+          <label for="name">Your name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Full name"
+            required
+          />
+        </div>
+
+        <!-- Phone -->
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="10-digit mobile"
+            required
+          />
+        </div>
+
+        <!-- Address -->
+        <div class="field">
+          <label for="address">Delivery address</label>
+          <textarea
+            id="address"
+            name="address"
+            placeholder="House / Flat No, Street, Landmark"
+            rows="3"
+            required
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button type="submit" class="btn-primary">
+          <span>🛵</span> Place Order (Demo)
+        </button>
+        <span class="note">
+          This is a front-end demo only — no real order will be placed.
+        </span>
+      </div>
+    </form>
+
+    <!-- Result -->
+    <div id="results" class="results"></div>
+  </div>
+
+  <script>
+    const chipsContainer = document.getElementById("popularChips");
+    const itemsTextarea = document.getElementById("items");
+    const form = document.getElementById("foodForm");
+    const results = document.getElementById("results");
+    const addressField = document.getElementById("address");
+    const deliveryRadios = document.querySelectorAll(
+      'input[name="deliveryType"]'
+    );
+
+    // Toggle chips active state and append to items
+    chipsContainer.addEventListener("click", function (e) {
+      if (!e.target.classList.contains("chip")) return;
+      const chip = e.target;
+      const item = chip.getAttribute("data-item");
+
+      chip.classList.toggle("active");
+
+      // Append item text when activated
+      if (chip.classList.contains("active")) {
+        const current = itemsTextarea.value.trim();
+        const toAdd = current ? current + ", " + item : item;
+        itemsTextarea.value = toAdd;
+      }
+    });
+
+    // Enable/disable address field if pickup
+    function updateAddressField() {
+      const selected = document.querySelector(
+        'input[name="deliveryType"]:checked'
+      ).value;
+
+      if (selected === "pickup") {
+        addressField.disabled = true;
+        addressField.style.opacity = "0.6";
+      } else {
+        addressField.disabled = false;
+        addressField.style.opacity = "1";
+      }
+    }
+
+    deliveryRadios.forEach((r) =>
+      r.addEventListener("change", updateAddressField)
+    );
+    updateAddressField();
+
+    // Handle submit
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const deliveryType = document.querySelector(
+        'input[name="deliveryType"]:checked'
+      ).value;
+      const location = document.getElementById("location").value.trim();
+      const cuisine = document.getElementById("cuisine").value || "Any cuisine";
+      const restaurant =
+        document.getElementById("restaurant").value.trim() || "Any restaurant";
+      const items = itemsTextarea.value.trim();
+      const time = document.getElementById("time").value;
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = addressField.value.trim();
+
+      if (!location || !items || !name || !phone) {
+        results.textContent =
+          "Please fill all required fields: location, items, name, and phone.";
+        return;
+      }
+
+      if (deliveryType === "delivery" && !address) {
+        results.textContent =
+          "Please provide a delivery address for home delivery.";
+        return;
+      }
+
+      let summary = `Thanks, <span class="highlight">${name}</span>! `;
+      summary += `We’ve created a demo order for <span class="highlight">${items}</span> from <span class="highlight">${restaurant}</span> (${cuisine}) in <span class="highlight">${location}</span>. `;
+      summary += `Type: <span class="highlight">${deliveryType.toUpperCase()}</span>, Time: <span class="highlight">${time}</span>. `;
+      summary += `We’ll contact you on <span class="highlight">${phone}</span>.`;
+
+      if (deliveryType === "delivery") {
+        summary += ` Delivery address: <span class="highlight">${address}</span>.`;
+      }
+
+      results.innerHTML = summary;
+    });
+  </script>
+</body>
+</html>
+
